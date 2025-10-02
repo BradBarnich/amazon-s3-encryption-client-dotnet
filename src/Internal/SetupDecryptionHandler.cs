@@ -264,6 +264,14 @@ namespace Amazon.Extensions.S3.Encryption.Internal
 
                     return true;
                 }
+                
+                base64EncodedEncryptedKmsEnvelopeKey = metadata[EncryptionUtils.XAmzKey];
+                if (base64EncodedEncryptedKmsEnvelopeKey != null)
+                {
+                    encryptedKMSEnvelopeKey = Convert.FromBase64String(base64EncodedEncryptedKmsEnvelopeKey);
+                    encryptionContext = EncryptionUtils.GetMaterialDescriptionFromMetaDataForRDS(metadata);
+                    return true;
+                }
             }
             return false;
         }

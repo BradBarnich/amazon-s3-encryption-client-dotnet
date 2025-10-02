@@ -35,7 +35,7 @@ namespace Amazon.Extensions.S3.Encryption
     internal static partial class EncryptionUtils
     {
         // v1-specific constants
-        private const string XAmzKey = "x-amz-key";
+        public const string XAmzKey = "x-amz-key";
 
         // v2-specific constants
         public const string KMSCmkIDKey = "kms_cmk_id";
@@ -427,6 +427,15 @@ namespace Amazon.Extensions.S3.Encryption
                     }
                     return new EncryptionInstructions(materialDescription, decryptedEnvelopeKey, encryptedEnvelopeKey, IV, wrapAlgorithm, cekAlgorithm);
                 }
+            }
+            else if (metadata[XAmzKey] != null)
+            {
+                string base64EncodedEncryptedEnvelopeKey = metadata[XAmzKey];
+                byte[] encryptedEnvelopeKey = Convert.FromBase64String(base64EncodedEncryptedEnvelopeKey);
+                string base64EncodedIV = metadata[XAmzIV];
+                byte[] IV = Convert.FromBase64String(base64EncodedIV);
+
+                return new EncryptionInstructions(materialDescription, decryptedEnvelopeKeyKMS, encryptedEnvelopeKey, IV, XAmzWrapAlgKmsValue, XAmzAesCbcPaddingCekAlgValue);
             }
             else
             {

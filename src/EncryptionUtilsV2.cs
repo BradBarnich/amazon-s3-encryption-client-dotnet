@@ -447,6 +447,13 @@ namespace Amazon.Extensions.S3.Encryption
             return materialDescription;
         }
 
+        internal static Dictionary<string, string> GetMaterialDescriptionFromMetaDataForRDS(MetadataCollection metadata)
+        {
+            var materialDescriptionValue = metadata["dbresourceid"];
+            var materialDescription = new Dictionary<string, string> { { "aws:rds:db-id", materialDescriptionValue } };
+            return materialDescription;
+        }
+
         internal static GetObjectRequest GetInstructionFileRequestV2(GetObjectResponse response)
         {
             var request = new GetObjectRequest
